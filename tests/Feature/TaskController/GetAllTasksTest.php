@@ -7,7 +7,8 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class GetAllTasksTest extends TestCase {
+class GetAllTasksTest extends TestCase 
+{
     use RefreshDatabase;
 
     public function setUp(): void

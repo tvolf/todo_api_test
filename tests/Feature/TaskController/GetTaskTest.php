@@ -7,7 +7,8 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class GetTaskTest extends TestCase {
+class GetTaskTest extends TestCase
+{
     use RefreshDatabase;
 
     private Task $task;
@@ -19,16 +20,16 @@ class GetTaskTest extends TestCase {
     }
 
 
-    private function getRoute(string $name, ?int $id): string
+    private function getRoute(int|null $id): string
     {
-        return route($name, $id);
+        return route('tasks.show', $id);
     }
 
 
     #[Test]
     public function get_task_successfully(): void
     {
-        $route = $this->getRoute('tasks.show', $this->task->id);
+        $route = $this->getRoute($this->task->id);
 
         $response = $this->getJson($route);
         
@@ -40,7 +41,7 @@ class GetTaskTest extends TestCase {
     #[Test]
     public function trying_to_get_non_existed_task_leads_to_error(): void
     {
-        $route = $this->getRoute('tasks.show', 999999);
+        $route = $this->getRoute(999999);
 
         $response = $this->getJson($route);
         
