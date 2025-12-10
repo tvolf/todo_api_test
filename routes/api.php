@@ -8,4 +8,4 @@ use Illuminate\Support\Facades\Route;
 //     return $request->user();
 // })->middleware('auth:sanctum');
 
-Route::resource('tasks', TaskController::class);
+Route::apiResource('tasks', TaskController::class);
