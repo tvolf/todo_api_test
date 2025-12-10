@@ -15,7 +15,7 @@ return new class extends Migration
             $table->id();
 
             $table->string('title');
-            $table->text('description');
+            $table->text('description')->nullable();
             $table->tinyInteger('status');
 
             $table->timestamps();
