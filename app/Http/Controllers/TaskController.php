@@ -6,9 +6,12 @@ use App\Http\Requests\TaskController\CreateTaskRequest;
 use App\Http\Requests\TaskController\UpdateTaskRequest;
 use App\Http\Resources\TaskResource;
 use App\Models\Task;
+use App\Traits\ResponsesTrait;
 
 class TaskController extends Controller
 {
+    use ResponsesTrait;
+
     /**
      * Display a listing of the resource.
      */
@@ -24,9 +27,9 @@ class TaskController extends Controller
     public function store(CreateTaskRequest $request)
     {
         $data = $request->validated();
-        Task::create($data);
+        $newTask = Task::create($data);
 
-        return response()->json(['data' => ['status' => 'ok']], 201);
+        return new TaskResource($newTask);
     }
 
     /**
@@ -34,7 +37,7 @@ class TaskController extends Controller
      */
     public function show(Task $task)
     {
-        return new TaskResource(($task));
+        return new TaskResource($task);
     }
 
     /**
@@ -44,9 +47,9 @@ class TaskController extends Controller
     {
         $data = $request->validated();
         if ($task->update($data)) {
-            return response()->json(['data' => ['status' => 'ok']]);
+            return response()->json($this->successResponse());
         } else {
-            return response()->json(['data' => ['status' => 'error', 'message' => 'Cannot update task']]);
+            return response()->json($this->errorResponse(__('task.update_error')), 500);
         }
     }
 
@@ -56,9 +59,9 @@ class TaskController extends Controller
     public function destroy(Task $task)
     {
         if ($task->delete()) {
-            return response()->json(['data' => ['status' => 'ok']]);
+            return response()->json($this->successResponse());
         } else {
-            return response()->json(['data' => ['status' => 'error', 'message' => 'Cannot delete task']]);
+            return response()->json($this->errorResponse(__('task.delete_error')), 500);
         }
     }
 }
